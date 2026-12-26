@@ -336,9 +336,8 @@ ctx.fillStyle="#B4BAC0";ctx.font="600 30px Inter,sans-serif";
 ctx.fillText("PROGRESSO DO CICLO",390,1180);
 ctx.fillStyle="#fff";ctx.font="400 72px 'Bebas Neue',Impact,sans-serif";
 ctx.fillText(`${f} DE 28 DIAS`,390,1255);
-drawAxe(ctx,408,1313,0.38);
 ctx.fillStyle="#FFD600";ctx.font="600 34px Inter,sans-serif";
-ctx.fillText(`${sk} ${sk===1?"dia seguido":"dias seguidos"}`,436,1325);
+ctx.fillText(`🔥 ${sk} ${sk===1?"dia seguido":"dias seguidos"}`,390,1325);
 ctx.fillStyle="#B4BAC0";ctx.font="400 28px Inter,sans-serif";
 ctx.fillText(`Fase: ${S[w].n}`,390,1372);
 /* Checklist visual da semana */
@@ -359,46 +358,6 @@ ctx.fillText("@CORRETH87",540,1745);
 ctx.fillStyle="#B4BAC0";ctx.font="400 32px Inter,sans-serif";
 ctx.fillText("Sem planilha complexa · Só você e o cronômetro",540,1802);
 return new Promise(res=>c.toBlob(b=>res(b),"image/png"));
-}
-
-/* Ícone vetorial: Machado Amarelo (@correth87) */
-function drawAxe(ctx,cx,cy,sc=1){
-ctx.save();
-ctx.translate(cx,cy);
-ctx.scale(sc,sc);
-ctx.rotate(-0.42);
-/* Cabo */
-ctx.fillStyle="#E5C100";
-ctx.beginPath();
-ctx.roundRect(-9,-64,18,138,8);
-ctx.fill();
-/* Empunhadura escura sutil */
-ctx.fillStyle="#111315";
-ctx.fillRect(-9,32,18,10);
-ctx.fillRect(-9,48,18,8);
-/* Lâmina principal (amarelo vibrante) */
-ctx.fillStyle="#FFD600";
-ctx.beginPath();
-ctx.moveTo(4,-56);
-ctx.quadraticCurveTo(36,-64,58,-76);
-ctx.quadraticCurveTo(68,-26,56,22);
-ctx.quadraticCurveTo(32,6,4,-4);
-ctx.closePath();
-ctx.fill();
-/* Fio da lâmina (brilho branco) */
-ctx.strokeStyle="#FFF3A1";
-ctx.lineWidth=4;
-ctx.lineCap="round";
-ctx.beginPath();
-ctx.moveTo(54,-69);
-ctx.quadraticCurveTo(62,-26,52,15);
-ctx.stroke();
-/* Parte traseira da cabeça do machado */
-ctx.fillStyle="#FFD600";
-ctx.beginPath();
-ctx.roundRect(-24,-52,22,42,5);
-ctx.fill();
-ctx.restore();
 }
 
 /* Resumo curto do treino para o selo minimalista */
@@ -529,10 +488,10 @@ const c=document.createElement("canvas");c.width=1200;c.height=360;
 const ctx=c.getContext("2d");
 ctx.clearRect(0,0,1200,360);
 const x0=110,y0=62,bw=980,bh=236,rad=118;
-/* Acento amarelo superior esquerdo */
-ctx.strokeStyle="#FFD600";ctx.lineWidth=14;ctx.lineCap="round";
+/* Acento laranja superior esquerdo */
+ctx.strokeStyle="#FF6B00";ctx.lineWidth=14;ctx.lineCap="round";
 ctx.beginPath();ctx.arc(x0+rad,y0+rad,rad+12,Math.PI,Math.PI*1.5);ctx.lineTo(x0+390,y0-12);ctx.stroke();
-/* Acento amarelo inferior direito */
+/* Acento laranja inferior direito */
 ctx.beginPath();ctx.arc(x0+bw-rad,y0+rad,rad+12,0,Math.PI*0.5);ctx.lineTo(x0+bw-390,y0+bh+12);ctx.stroke();
 /* Arcos técnicos finos */
 ctx.strokeStyle="#5A626B";ctx.lineWidth=4;
@@ -544,8 +503,32 @@ ctx.shadowColor="rgba(0,0,0,.48)";ctx.shadowBlur=24;ctx.shadowOffsetY=10;
 rrect(ctx,x0,y0,bw,bh,rad);ctx.fillStyle="#14171A";ctx.fill();
 ctx.restore();
 rrect(ctx,x0,y0,bw,bh,rad);ctx.strokeStyle="#353B42";ctx.lineWidth=5;ctx.stroke();
-/* Machado Amarelo (@correth87) */
-drawAxe(ctx,x0+136,y0+bh/2+4,1.02);
+/* Ícone de chama vetorial */
+ctx.save();
+ctx.translate(x0+138,y0+bh/2+4);
+ctx.shadowColor="rgba(255,107,0,.55)";ctx.shadowBlur=28;
+const fg=ctx.createLinearGradient(0,-72,0,66);
+fg.addColorStop(0,"#FF9E00");fg.addColorStop(1,"#FF4D00");
+ctx.fillStyle=fg;
+ctx.beginPath();
+ctx.moveTo(0,-74);
+ctx.bezierCurveTo(36,-36,60,-4,54,32);
+ctx.bezierCurveTo(49,62,26,74,0,74);
+ctx.bezierCurveTo(-30,74,-54,56,-54,24);
+ctx.bezierCurveTo(-54,-4,-36,-24,-24,-40);
+ctx.bezierCurveTo(-24,-18,-12,-10,-12,-10);
+ctx.bezierCurveTo(-18,-36,-12,-58,0,-74);
+ctx.closePath();ctx.fill();
+ctx.shadowBlur=0;
+ctx.fillStyle="#FFD600";
+ctx.beginPath();
+ctx.moveTo(2,-18);
+ctx.bezierCurveTo(22,4,30,22,26,44);
+ctx.bezierCurveTo(22,60,12,68,0,68);
+ctx.bezierCurveTo(-16,68,-26,56,-26,38);
+ctx.bezierCurveTo(-26,20,-12,6,2,-18);
+ctx.closePath();ctx.fill();
+ctx.restore();
 /* Textos */
 const dWord=sk===1?"DIA ":"DIAS ",sWord=sk===1?"SEGUIDO":"SEGUIDOS";
 const tx=x0+246;
